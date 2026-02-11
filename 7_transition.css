@@ -1,0 +1,212 @@
+/* ===== Page layout ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+}
+
+/* Left sidebar nav */
+#menuItems {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100vh;
+  background: #000;
+  padding-top: 8px;
+}
+
+/* Buttons in nav */
+#menuItems button {
+  display: block;
+  width: 100%;
+  padding: 14px 10px;
+  background: #0b2cff;          /* blue */
+  color: #fff;
+  border: 1px solid #000;        /* thin black lines like screenshot */
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* hover on any nav button */
+#menuItems button:hover {
+  background: #0922c9;          /* darker blue */
+}
+
+/* Make Recent Articles turn gold on hover (like screenshot) */
+#recentArticles:hover {
+  background: goldenrod;
+  color: #fff;
+}
+
+/* Main content shifted right of sidebar */
+main {
+  margin-left: 220px;
+}
+
+/* ===== Header area ===== */
+header {
+  background: red;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header p {
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #000;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 44px;
+  margin: 30px 0 10px;
+}
+
+/* ===== Articles grid ===== */
+#container {
+  width: 92%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  padding: 10px 0 30px;
+}
+
+/* Article default (light + small height) */
+article {
+  color: #b3b3b3;
+  overflow: hidden;
+  max-height: 360px;                 /* controls "collapsed" look */
+  transition: color 2s ease, max-height 2s ease;
+}
+
+/* Article headings */
+article h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: inherit;                     /* stays light until hover */
+}
+
+/* Article hover (dark + expands) */
+article:hover {
+  color: #111;
+  max-height: 900px;                  /* expands smoothly */
+}
+
+/* Paragraph look */
+article p {
+  margin: 0 0 12px;
+  line-height: 1.25;
+  font-size: 13px;
+}
+
+/* FIRST LETTER drop cap (only first paragraph) */
+article p:first-of-type::first-letter {
+  font-family: "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: normal;
+  float: left;
+  line-height: 0.9;
+  padding-right: 6px;
+  padding-top: 2px;
+}
+
+/* Read more link formatting */
+article p:last-child a {
+  color: #1a2bd6;
+  text-decoration: underline;
+  font-size: 13px;
+}
+
+/* GOOGLE READ MORE ARROW */
+a[href*="google"]::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  background-image: url("arrowarrow.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  vertical-align: middle;
+}
+
+/* ===== Jump menu dropdown ===== */
+#jumpMenu {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 10px 0;
+  background: goldenrod;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+
+/* show dropdown when hovering Recent Articles button, and keep it visible when hovering list */
+#recentArticles:hover + #jumpMenu,
+#jumpMenu:hover {
+  display: block;
+}
+
+/* dropdown links */
+#jumpMenu li a {
+  display: block;
+  padding: 2px 14px;
+  color: #0b2cff;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+/* dropdown hover highlight (blue bar) */
+#jumpMenu li a:hover {
+  background: #0b2cff;
+  color: #fff;
+}
+
+/* ===== Thank you box ===== */
+#thanks {
+  width: 92%;
+  margin: 10px auto 25px;
+  text-align: right;
+}
+
+#thanks a {
+  display: inline-block;
+  padding: 16px 24px;
+  background: #8fd0ff;
+  border: 1px solid #000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #1a2bd6;
+  text-decoration: underline;
+}
+
+/* Footer spacing (optional) */
+footer {
+  padding: 20px 4%;
+  border-top: 2px solid #ddd;
+}
+
+article p {
+  font-size: 13px;
+  line-height: 1.25;
+  transition: font-size 2s ease, line-height 2s ease;
+}
+
+article:hover p {
+  font-size: 16px;
+  line-height: 1.6;
+}
